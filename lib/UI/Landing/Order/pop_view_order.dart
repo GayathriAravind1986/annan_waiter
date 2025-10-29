@@ -532,7 +532,7 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
                           //   ),
                           // ),
                           // const SizedBox(height: 20),
-                          //if (invoice.kotItems!.isNotEmpty)
+                         // if (invoice.kotItems!.isNotEmpty)
                           RepaintBoundary(
                             key: kotReceiptKey,
                             child: getThermalReceiptKOTWidget(
@@ -570,7 +570,7 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // if (invoice.kotItems!.isNotEmpty)
+                           //if (invoice.kotItems!.isNotEmpty)
                           ElevatedButton.icon(
                             onPressed: () {
                               _startKOTPrintingThermalOnly(

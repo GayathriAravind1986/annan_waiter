@@ -675,7 +675,7 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
 
                         //const SizedBox(height: 20),
                         // KOT Receipt (for kitchen)
-                       // if (postGenerateOrderModel.invoice!.kot!.isNotEmpty)
+                        //if (postGenerateOrderModel.invoice!.kot!.isNotEmpty)
                           RepaintBoundary(
                             key: kotReceiptKey,
                             child: getThermalReceiptKOTWidget(
@@ -715,7 +715,7 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  //if (postGenerateOrderModel.invoice!.kot!.isNotEmpty)
+                //  if (postGenerateOrderModel.invoice!.kot!.isNotEmpty)
                     ElevatedButton.icon(
                       onPressed: () {
                         _startKOTPrintingThermalOnly(
@@ -872,7 +872,7 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
                         //       status: orderStatus),
                         // ),
                         // const SizedBox(height: 20),
-                      //  if (updateGenerateOrderModel.invoice!.kot!.isNotEmpty)
+                       // if(updateGenerateOrderModel.invoice!.kot!.isNotEmpty)
                           RepaintBoundary(
                             key: kotReceiptKey,
                             child: getThermalReceiptKOTWidget(
@@ -910,7 +910,7 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // if (updateGenerateOrderModel.invoice!.kot!.isNotEmpty)
+                 // if(updateGenerateOrderModel.invoice!.kot!.isNotEmpty)
                     ElevatedButton.icon(
                       onPressed: () {
                         _startKOTPrintingThermalOnly(
