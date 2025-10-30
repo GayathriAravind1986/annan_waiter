@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:esc_pos_utils_plus/esc_pos_utils_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:ramanas_waiter/ModelClass/Order/Get_view_order_model.dart';
 import 'package:ramanas_waiter/Reusable/color.dart';
@@ -35,6 +36,18 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
   @override
   void initState() {
     super.initState();
+  }
+
+  Future<void> _checkBluetoothPermissions() async {
+    if (await Permission.bluetoothScan.isDenied) {
+      await Permission.bluetoothScan.request();
+    }
+    if (await Permission.bluetoothConnect.isDenied) {
+      await Permission.bluetoothConnect.request();
+    }
+    if (await Permission.location.isDenied) {
+      await Permission.location.request();
+    }
   }
 
   Future<void> _scanBluetoothDevices() async {
@@ -72,6 +85,7 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
   }
 
   Future<void> _selectBluetoothPrinter(BuildContext context) async {
+    await _checkBluetoothPermissions();
     await _scanBluetoothDevices();
 
     if (_devices.isEmpty) {
@@ -532,7 +546,7 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
                           //   ),
                           // ),
                           // const SizedBox(height: 20),
-                         // if (invoice.kotItems!.isNotEmpty)
+                          // if (invoice.kotItems!.isNotEmpty)
                           RepaintBoundary(
                             key: kotReceiptKey,
                             child: getThermalReceiptKOTWidget(
@@ -570,7 +584,7 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                           //if (invoice.kotItems!.isNotEmpty)
+                          //if (invoice.kotItems!.isNotEmpty)
                           ElevatedButton.icon(
                             onPressed: () {
                               _startKOTPrintingThermalOnly(
@@ -580,6 +594,18 @@ class _ThermalReceiptDialogState extends State<ThermalReceiptDialog> {
                             },
                             icon: const Icon(Icons.print),
                             label: const Text("Print(LAN)"),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: greenColor,
+                              foregroundColor: whiteColor,
+                            ),
+                          ),
+                          horizontalSpace(width: 10),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              _selectBluetoothPrinter(context);
+                            },
+                            icon: const Icon(Icons.bluetooth),
+                            label: const Text("Print(BT)"),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: greenColor,
                               foregroundColor: whiteColor,

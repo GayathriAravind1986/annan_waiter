@@ -35,7 +35,7 @@ import 'package:ramanas_waiter/UI/Landing/Home/Widget/category_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image/image.dart' as img;
 import 'package:ramanas_waiter/UI/IminHelper/printer_helper.dart';
-
+import 'package:permission_handler/permission_handler.dart';
 class HomePage extends StatelessWidget {
   final from;
   final GetViewOrderModel? existingOrder;
@@ -225,6 +225,17 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
     }
     return DateFormat('dd/MM/yyyy hh:mm a').format(dateTime);
   }
+  Future<void> _checkBluetoothPermissions() async {
+    if (await Permission.bluetoothScan.isDenied) {
+      await Permission.bluetoothScan.request();
+    }
+    if (await Permission.bluetoothConnect.isDenied) {
+      await Permission.bluetoothConnect.request();
+    }
+    if (await Permission.location.isDenied) {
+      await Permission.location.request();
+    }
+  }
   Future<void> _scanBluetoothDevices() async {
     if (_isScanning) return;
 
@@ -261,6 +272,7 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
   }
 
   Future<void> _selectBluetoothPrinter(BuildContext context) async {
+    await _checkBluetoothPermissions();
     await _scanBluetoothDevices();
 
     if (_devices.isEmpty) {
@@ -730,6 +742,18 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
                         foregroundColor: whiteColor,
                       ),
                     ),
+                  horizontalSpace(width: 10),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      _selectBluetoothPrinter(context);
+                    },
+                    icon: const Icon(Icons.bluetooth),
+                    label: const Text("Print(BT)"),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: greenColor,
+                      foregroundColor: whiteColor,
+                    ),
+                  ),
                   // horizontalSpace(width: 10),
                   //   ElevatedButton.icon(
                   //     onPressed: () {
@@ -925,6 +949,18 @@ class HomePageViewState extends State<HomePageView>  with TickerProviderStateMix
                         foregroundColor: whiteColor,
                       ),
                     ),
+                  horizontalSpace(width: 10),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      _selectBluetoothPrinter(context);
+                    },
+                    icon: const Icon(Icons.bluetooth),
+                    label: const Text("Print(BT)"),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: greenColor,
+                      foregroundColor: whiteColor,
+                    ),
+                  ),
                   // horizontalSpace(width: 10),
                   // ElevatedButton.icon(
                   //   onPressed: () {

@@ -47,6 +47,7 @@ dependencies:
   esc_pos_utils_plus: ^2.0.1+6
   flutter_esc_pos_network: ^1.0.3
   image: ^4.0.17
+  permission_handler: ^11.3.0
 
 dev_dependencies:
   flutter_test:
